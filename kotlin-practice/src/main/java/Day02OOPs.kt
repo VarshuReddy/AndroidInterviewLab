@@ -112,7 +112,7 @@
  *
  * This is particularly worth remembering because Java doesn't have a direct equivalent to Kotlin's internal.
  *
- * 5. Inheritance
+ * 5. GenericsAndInheritance
  *
  * Kotlin classes are final by default.
  *
