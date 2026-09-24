@@ -23,5 +23,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "AndroidInterviewLab"
-include(":app")
+include(":flow-practice")
 include(":kotlin-practice")
+include(":compose-practice")
