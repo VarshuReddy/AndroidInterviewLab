@@ -36,6 +36,9 @@ import com.project.compose_practice.ui.theme.AndroidInterviewLabTheme
  * remember makes the state object survive recomposition.
  * --------------------------------------------------------------------------------------------------
  * State read → Compose records the dependency → state changes → dependent composition can recompose.
+ *
+ * Invalidation → request/mark for recomposition
+ * Recomposition → actually executing composable code again to determine the new UI
  */
 @Composable
 fun Counter(){
@@ -46,13 +49,19 @@ fun Counter(){
         modifier = Modifier.fillMaxSize()) {
         Text("Count $count")  // when $count is removed the recompose didnt happen
         Button(
-            onClick = { count += 1 } //everytime i click its recomposed
+            onClick = { count += 1 } //everytime i click its recomposed if ui is there to change
         ) {
             Text("Increment")
         }
+        Child(count)
     }
 }
 
+@Composable
+fun Child(count: Int ) {
+    println("Child recomposed")
+    Text("Count $count")   // both parent and child recomposed
+}
 @Preview(showBackground = true)
 @Composable
 fun CounterPreview() {

@@ -51,3 +51,22 @@ fun NameScreen() {
         Text("Hello $name")
     }
 }
+/**
+ * the better answer for an expensive calculation that only needs to rerun when its inputs change.
+ *
+ * For example:
+ *
+ * val result = remember(input) {
+ *     veryExpensiveCalculation(input)
+ * }
+ *
+ * Use:
+ *
+ * remember(input) When you want to cache a calculation until its keys change.
+ *------------------
+ * derivedStateOf {
+ *     ...
+ * }
+ *
+ * when you have frequently changing Compose state but the derived result changes less frequently.
+ */

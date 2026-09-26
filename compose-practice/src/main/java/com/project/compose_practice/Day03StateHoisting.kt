@@ -1,10 +1,13 @@
 package com.project.compose_practice
 
+import androidx.compose.material3.Button
 import androidx.compose.material3.SearchBar
+import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -114,3 +117,53 @@ Compose observes state
 ↓
 UI recomposes
         */
+
+/**
+ * @Immutable
+ * You are telling Compose:
+ * "This object's observable properties never change after construction."
+ * @Immutable
+ * data class User(
+ *     val id: Int,
+ *     val name: String
+ * )
+ *
+ * If an object is genuinely immutable, Compose can make better decisions about skipping recomposition.
+ *
+ * ⚠️ Don't put @Immutable on something that is actually mutable.
+ * You're making a contract with the compiler, not adding magical immutability.
+ *
+ * @Stable
+ *
+ * This is slightly broader.
+ *
+ * You're telling Compose that the type follows stability rules, meaning its observable changes are properly represented to Compose.
+ *
+ * A stable type can have mutable state, provided that changes are observable in the way Compose expects.
+ */
+
+@Composable
+fun Parent() {
+
+    var count by remember {
+        mutableStateOf(0)
+    }
+
+    Button(
+        onClick = { count++ }
+    ) {
+        Text("Increment")
+    }
+
+    ChildNew(
+        onClick = {   //A new lambda instance can potentially be created on recomposition.
+            println("Clicked")
+          /*  viewModel::doSomething */
+        }
+    )
+}
+
+@Composable
+fun ChildNew(onClick: () -> Unit) {
+    TODO("Not yet implemented")
+}
