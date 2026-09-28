@@ -9,6 +9,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/architecture-hilt-practice" />
             <option value="$PROJECT_DIR$/compose-practice" />
             <option value="$PROJECT_DIR$/flow-practice" />
             <option value="$PROJECT_DIR$/kotlin-practice" />

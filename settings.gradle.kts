@@ -26,3 +26,5 @@ rootProject.name = "AndroidInterviewLab"
 include(":flow-practice")
 include(":kotlin-practice")
 include(":compose-practice")
+include(":architecture-hilt-practice")
+include(":architecture-hilt-practice")
