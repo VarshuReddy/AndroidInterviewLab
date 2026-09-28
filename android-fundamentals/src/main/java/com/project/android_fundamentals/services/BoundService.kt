@@ -17,6 +17,16 @@ import android.os.IBinder
  * he Activity can do something like:
  *
  * service.getMessage()
+ *
+ * | Started Service                        | Bound Service               |
+ * | -------------------------------------- | --------------------------- |
+ * | `startService()`                       | `bindService()`             |
+ * | Runs independently of caller lifecycle | Exists for bound clients    |
+ * | `onStartCommand()`                     | `onBind()`                  |
+ * | `stopService()` / `stopSelf()`         | `unbindService()`           |
+ * | Caller doesn't need to stay connected  | Client maintains connection |
+ * | Good for ongoing work                  | Good for communication      |
+ *
  */
 class BoundService: Service() {
 

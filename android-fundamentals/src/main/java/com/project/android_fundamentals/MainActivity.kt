@@ -31,6 +31,8 @@ class MainActivity : ComponentActivity() {
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
+
+
                 }
             }
         }
@@ -43,16 +45,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     Row{
         Button(onClick = {
             val intent = Intent(context, ForegroundService::class.java)
-//        context.startService(intent)
+            context.startService(intent)
             ContextCompat.startForegroundService(context,intent)
-            /**
-             *when starting a foreground service from an appropriate background/start context on modern Android,
-             * the foreground-service start API is used & the Service must then call startForeground() promptly.
-             */
         }){
             Text(text = "Start Service")
         }
-
         Button(
             onClick = {
 
@@ -66,34 +63,68 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         ) {
             Text("Stop Service")
         }
+
+        /**  BOUND SERVICE
+         * val connection = object : ServiceConnection {
+         *
+         *     override fun onServiceConnected(
+         *         name: ComponentName?,
+         *         service: IBinder?
+         *     ) {
+         *         // Service connected
+         *     }
+         *
+         *     override fun onServiceDisconnected(
+         *         name: ComponentName?
+         *     ) {
+         *         // Connection lost
+         *     }
+         * }
+         * bindService(
+         *     intent,
+         *     connection,
+         *     Context.BIND_AUTO_CREATE
+         * )
+         *
+         * And when we're finished:
+         *
+         * unbindService(connection)
+         */
+        /**  BROADCAST RECEIVER
+        Button(
+            onClick = {
+                val intent = Intent("com.example.ACTION_TEST")
+                sendBroadcast(intent)
+            }
+        ) {
+            Text("Send Broadcast")
+
+
+             * sendBroadcast("com.example.ACTION_TEST")
+             *                     ↓
+             *               MyReceiver
+             *                     ↓
+             *                onReceive()
+             *
+             * DYNAMIC REGISTER:
+             * val receiver = MyReceiver()
+             *
+             * val filter = IntentFilter(
+             *     "com.example.ACTION_TEST"
+             * )
+             *
+             * registerReceiver(
+             *     receiver,
+             *     filter
+             * )
+             * And when you're finished:
+             *
+             * unregisterReceiver(receiver)
+             */
+        }
     }
 
-    /**
-     * val connection = object : ServiceConnection {
-     *
-     *     override fun onServiceConnected(
-     *         name: ComponentName?,
-     *         service: IBinder?
-     *     ) {
-     *         // Service connected
-     *     }
-     *
-     *     override fun onServiceDisconnected(
-     *         name: ComponentName?
-     *     ) {
-     *         // Connection lost
-     *     }
-     * }
-     * bindService(
-     *     intent,
-     *     connection,
-     *     Context.BIND_AUTO_CREATE
-     * )
-     *
-     * And when we're finished:
-     *
-     * unbindService(connection)
-     */
+
 
 }
 
