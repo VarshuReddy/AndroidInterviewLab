@@ -7,4 +7,5 @@ plugins {
     alias(libs.plugins.dagger.hilt.android) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.kotlinAndroid) apply false
+    alias(libs.plugins.android.built.in1.kotlin) apply false
 }
