@@ -33,7 +33,7 @@
         <receiver android:name=".receiver.MyReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.example.ACTION_TEST"
+                <action android:name="com.example.ACTION_TEST"/>
             </intent-filter>
         </receiver>
     </application>

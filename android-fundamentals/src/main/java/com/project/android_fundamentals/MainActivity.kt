@@ -16,9 +16,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import androidx.work.BackoffPolicy
+import androidx.work.Constraints
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.PeriodicWorkRequest
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.workDataOf
 import com.project.android_fundamentals.services.BasicService
 import com.project.android_fundamentals.services.ForegroundService
 import com.project.android_fundamentals.ui.theme.AndroidInterviewLabTheme
+import com.project.android_fundamentals.workmanager.SyncWorker
+import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,12 +62,10 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         }
         Button(
             onClick = {
-
                 val intent = Intent(
                     context,
                     ForegroundService::class.java
                 )
-
                 context.stopService(intent)
             }
         ) {
@@ -121,10 +129,30 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
              *
              * unregisterReceiver(receiver)
              */
+        Button(
+            onClick = {
+                val input = workDataOf(
+                    "fileId" to 42
+                )
+                val constraints = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+                val request = OneTimeWorkRequestBuilder<SyncWorker>().addTag("onetime").
+                setConstraints(constraints)
+                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL,10, TimeUnit.MILLISECONDS)
+                    .setInputData(input)
+                    .build()
+                val request2 = PeriodicWorkRequestBuilder<SyncWorker>(10, TimeUnit.SECONDS)
+                    .setConstraints(constraints).build()
+                val workId = request2.id
+                val manager = WorkManager.getInstance(context)
+                manager.enqueue(request2)
+
+            }
+        ) {
+            Text("Run Work")
+        }
         }
     }
 
 
 
-}
 

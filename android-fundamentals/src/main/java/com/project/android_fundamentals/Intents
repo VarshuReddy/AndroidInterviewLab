@@ -1,0 +1,133 @@
+An Intent is a message describing an action you want another Android component to perform.
+ -----------------------------------------------------------------------------------
+Explicit Intent
+You specify exactly which component to open.
+
+val intent = Intent(this, DetailsActivity::class.java)
+startActivity(intent)
+
+Typical use:
+
+Your Activity → Your Activity
+Passing data
+val intent = Intent(this, DetailsActivity::class.java)
+intent.putExtra("USER_ID", 42)
+
+startActivity(intent)
+
+Receiving:
+
+val userId = intent.getIntExtra("USER_ID", -1)
+ -----------------------------------------------------------------------------------
+Implicit Intent
+
+You describe what you want, not exactly which app should handle it.
+
+Example:
+
+val intent = Intent(Intent.ACTION_VIEW).apply {
+    data = Uri.parse("https://google.com")
+}
+
+startActivity(intent)
+
+Android finds an appropriate app.
+
+Other common examples:
+
+Intent.ACTION_SEND
+Intent.ACTION_VIEW
+Intent.ACTION_DIAL
+ -----------------------------------------------------------------------------------
+Intent Filters
+
+Intent filters tell Android what actions a component can handle.
+
+Example:
+
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+
+    <category android:name="android.intent.category.DEFAULT" />
+
+    <data android:scheme="https" />
+</intent-filter>
+
+This is also the foundation for deep links/app links.
+
+Interview point
+
+An implicit Intent is resolved by matching things such as:
+
+Action
+Category
+Data
+ -----------------------------------------------------------------------------------
+ A Context gives your code access to Android application/environment capabilities.
+
+ Examples:
+
+ context.startActivity(...)
+ context.getString(...)
+ context.getSystemService(...)
+ context.getSharedPreferences(...)
+
+ There are different types of Context.
+
+ Activity Context
+ Activity
+  ↓
+ Activity Context
+
+ Associated with an Activity/UI lifecycle.
+
+ Application Context
+ applicationContext
+
+ Lives with the application process.
+
+ Service Context
+
+ A Service also has its own Context.
+
+ Easy rule
+ UI-specific thing
+ → Activity Context can be appropriate
+
+ Long-lived thing
+ → Application Context usually safer
+
+ But don't blindly replace every Context with applicationContext.
+ Some APIs specifically require an Activity context, particularly UI-related operations.
+  -----------------------------------------------------------------------------------
+Normal permissions
+
+Low-risk permissions granted automatically.
+
+Dangerous/runtime permissions
+
+Need runtime user approval.
+val permissionLauncher =
+    rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+
+        if (granted) {
+            // Permission granted
+        } else {
+            // Permission denied
+        }
+    }
+
+Then:
+
+permissionLauncher.launch(
+    Manifest.permission.CAMERA
+)
+
+Before requesting, you can check:
+
+ContextCompat.checkSelfPermission(
+    context,
+    Manifest.permission.CAMERA
+)

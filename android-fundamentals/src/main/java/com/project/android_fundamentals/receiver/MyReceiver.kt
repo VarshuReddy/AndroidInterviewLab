@@ -35,7 +35,7 @@ class MyReceiver: BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         Log.d(
             "MyReceiver",
-            "Received: ${intent.action}"
+            "Received: ${intent?.action}"
         )
     }
 }
