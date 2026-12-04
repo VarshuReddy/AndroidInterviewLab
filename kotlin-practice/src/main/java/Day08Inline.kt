@@ -18,52 +18,23 @@ import jdk.javadoc.internal.tool.Main.execute
  * non-local return NOT allowed
  */
 
- inline fun execute(action: () -> Unit) {
-    action()
-}
+fun main() {
 
-fun test() {
-    execute {
-        println("Inside")
-        return // if no inline return is prohibited here
-//        return@execute    // no inline then inside after is also printed
+    message {
+        print("this is message")
+        return@message // local return the print below  won't even execute
     }
 
-    println("After")
+    message { print("this is second message") }
+
 }
 
-inline fun process(
-    first: () -> Unit,
-    noinline second: () -> Unit
-) {
-    first()
-    second()
+ fun message(a: () -> Unit) {
+    a.invoke()
 }
 
-inline fun executeLater(
-    crossinline action: () -> Unit
-) {
-    val runnable = Runnable {
-        action()
-    }
-
-    runnable.run()
-}
-
-fun test2() {
-    executeLater {
-        println("Hello")
-//         return        crossinline prevents return here
-    }
-}
-fun main(){
-    test() // Inside
-    process({
-        println("first")
-    },{
-        println("second")
-    })
-    test2()
+fun a(){
+    return
 }
 
 /**
@@ -71,7 +42,9 @@ fun main(){
  *
  * You can give a solid answer:
  *
- * Inline functions allow the compiler to replace the function call with the function body at the call site, which can reduce overhead from higher-order functions and lambdas. They also enable non-local returns from inline lambdas.
+ * Inline functions allow the compiler to replace the function call with the function body at the call site,
+ * which can reduce overhead from higher-order functions and lambdas.
+ * They also enable non-local returns from inline lambdas.
  *
  * Then:
  *
